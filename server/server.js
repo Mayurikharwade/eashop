@@ -11,7 +11,7 @@ dotenv.config();
 console.log("Loaded CLOUD_NAME:", process.env.CLOUDINARY_CLOUD_NAME);
 
 const connectDB = require("./config/db");
-connectDB();
+//connectDB();
 
 const doctorRoutes = require("./routes/doctorRoutes");
 const categoryRoutes = require("./routes/categoryRoutes");
@@ -88,7 +88,7 @@ app.use(notFound);
 app.use(errorHandler);
 
 // -------------------- CRON JOB --------------------
-const cron = require("node-cron");
+/*const cron = require("node-cron");
 
 cron.schedule("* * * * *", async () => {
   try {
@@ -144,7 +144,7 @@ cron.schedule("* * * * *", async () => {
   } catch (err) {
     console.error("Error generating Jitsi links:", err);
   }
-});
+});*/
 
 // -------------------- SERVER --------------------
 const PORT = process.env.PORT || 5000;
